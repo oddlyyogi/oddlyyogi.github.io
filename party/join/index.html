@@ -36,9 +36,14 @@
 
   <a class="btn primary" id="open" href="#">Open in Party Games</a>
   <a class="btn secondary hidden" id="play" href="#">Get it on Google Play</a>
-  <p class="hidden" id="ios">iPhone version coming soon. For now, join from an Android phone.</p>
+  <div class="hidden" id="ios">
+    <p><b>Party Games is on Android for now.</b> The iPhone version is coming soon,
+      so join from an Android phone with the free app from Google Play.</p>
+    <p>Is the party on a TV? Some games need no phone: on the TV, go back and pick
+      a game under <b>Play with the remote</b>.</p>
+  </div>
 
-  <p class="note">Already in WhatsApp's browser? Tap "Open in Party Games", or open
+  <p class="note" id="wa">Already in WhatsApp's browser? Tap "Open in Party Games", or open
     this link in Chrome / Safari.</p>
 </main>
 <script>
@@ -72,7 +77,9 @@
       play.classList.remove('hidden');
       setTimeout(function () { location.href = open.href; }, 400);
     } else if (isIOS) {
-      open.href = appUrl;
+      // No iPhone app yet: no button that tries to open it, just what to do.
+      open.classList.add('hidden');
+      document.getElementById('wa').classList.add('hidden');
       document.getElementById('ios').classList.remove('hidden');
     } else {
       open.href = appUrl;
