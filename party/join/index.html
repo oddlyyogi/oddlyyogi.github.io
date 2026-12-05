@@ -56,6 +56,9 @@
     document.getElementById('code').textContent = code;
 
     var pkg = 'com.yogiapps.audio_reverser';
+    // The iPhone app's App Store link: fill in once it is live, and the page
+    // offers "Open in Party Games" and the App Store on iPhones too.
+    var appStoreUrl = null;
     var query = location.search.replace(/^\?/, '');
     var appUrl = 'partygames://join?' + query;
     // Android passes the invite through the install so the app can join
@@ -76,6 +79,11 @@
       play.href = playUrl;
       play.classList.remove('hidden');
       setTimeout(function () { location.href = open.href; }, 400);
+    } else if (isIOS && appStoreUrl) {
+      open.href = appUrl;
+      play.textContent = 'Get it on the App Store';
+      play.href = appStoreUrl;
+      play.classList.remove('hidden');
     } else if (isIOS) {
       // No iPhone app yet: no button that tries to open it, just what to do.
       open.classList.add('hidden');
